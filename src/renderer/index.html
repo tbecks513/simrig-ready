@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'">
+  <title>SimRig Ready</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div>
+          <div class="eyebrow">SESSION PREFLIGHT</div>
+          <h1>SimRig Ready</h1>
+        </div>
+      </div>
+      <div class="version" id="version">Local-first MVP</div>
+    </header>
+
+    <section class="hero panel">
+      <div class="hero-copy">
+        <div class="mode-switch" role="group" aria-label="Scan mode">
+          <button class="mode active" data-mode="demo">Demo rig</button>
+          <button class="mode" data-mode="live">This PC</button>
+        </div>
+        <p class="kicker" id="modeKicker">Explore a simulated iRacing + SimHub setup</p>
+        <h2 id="heroTitle">Know the rig is ready<br>before the grid forms.</h2>
+        <p id="heroDescription">Check devices, companion apps, and known-good configuration files in one calm preflight.</p>
+        <div class="controls">
+          <label class="select-wrap" id="scenarioWrap">
+            <span>Demo scenario</span>
+            <select id="scenario"></select>
+          </label>
+          <button class="primary" id="runButton"><span class="button-dot"></span>Run preflight</button>
+        </div>
+      </div>
+      <div class="status-orbit" id="statusOrbit" data-status="idle">
+        <div class="orbit-ring ring-one"></div>
+        <div class="orbit-ring ring-two"></div>
+        <div class="status-core">
+          <div class="status-label" id="statusLabel">STANDBY</div>
+          <div class="status-count" id="statusCount">—</div>
+          <div class="status-caption" id="statusCaption">Run the checklist</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="summary-grid" aria-label="Preflight totals">
+      <article class="summary-card ready-card">
+        <div class="summary-icon">✓</div><div><span id="readyCount">0</span><small>Ready</small></div>
+      </article>
+      <article class="summary-card warning-card">
+        <div class="summary-icon">!</div><div><span id="warningCount">0</span><small>Review</small></div>
+      </article>
+      <article class="summary-card blocked-card">
+        <div class="summary-icon">×</div><div><span id="blockedCount">0</span><small>Blocked</small></div>
+      </article>
+      <article class="summary-card time-card">
+        <div class="summary-icon">◷</div><div><span id="checkedTime">—</span><small>Last checked</small></div>
+      </article>
+    </section>
+
+    <section class="results panel">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">CHECKLIST</div>
+          <h3>Rig systems</h3>
+        </div>
+        <div class="actions">
+          <button class="secondary" id="snapshotButton">Save known-good</button>
+          <button class="secondary" id="exportButton">Export diagnostics</button>
+        </div>
+      </div>
+      <div id="emptyState" class="empty-state">
+        <div class="empty-gauge"><span></span></div>
+        <h4>No preflight results yet</h4>
+        <p>Choose a scenario and run the demo. Nothing on this computer will be changed.</p>
+      </div>
+      <div id="checkGroups" class="check-groups" hidden></div>
+    </section>
+
+    <footer>
+      <span>Read-only by default</span>
+      <span>•</span>
+      <span>No account required</span>
+      <span>•</span>
+      <span>Diagnostics remove user paths</span>
+    </footer>
+  </main>
+  <div class="modal-backdrop" id="fixModal" hidden>
+    <section class="fix-modal" role="dialog" aria-modal="true" aria-labelledby="fixTitle">
+      <button class="modal-close" id="closeFix" aria-label="Close fix center">×</button>
+      <div id="fixDetailsView">
+        <div class="eyebrow">FIX CENTER</div>
+        <h3 id="fixTitle">Review change</h3>
+        <p class="modal-summary" id="fixSummary"></p>
+        <div class="impact-note"><strong>Why this matters</strong><span id="fixImpact"></span></div>
+        <div class="change-list" id="changeList"></div>
+        <p class="restore-note" id="restoreNote"></p>
+        <div class="fix-actions">
+          <button class="secondary" data-fix-action="ignore">Ignore once</button>
+          <button class="secondary" data-fix-action="accept">Accept as known-good</button>
+          <button class="danger-safe" data-fix-action="restore">Restore previous</button>
+        </div>
+        <p class="permission-note">SimRig Ready will not change anything until you confirm.</p>
+      </div>
+      <div id="confirmView" hidden>
+        <div class="eyebrow">CONFIRM ACTION</div>
+        <h3 id="confirmTitle">Confirm fix</h3>
+        <p class="modal-summary" id="confirmDescription"></p>
+        <div class="confirmation-box">
+          <span class="confirmation-icon">!</span>
+          <p id="confirmSafety"></p>
+        </div>
+        <div class="fix-actions confirm-actions">
+          <button class="secondary" id="backToDetails">Go back</button>
+          <button class="primary" id="confirmFix">Confirm</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastMessage"></span>
+    <button id="toastAction" hidden>Undo</button>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

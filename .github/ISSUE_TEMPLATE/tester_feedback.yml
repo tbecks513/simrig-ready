@@ -1,0 +1,72 @@
+name: Alpha tester feedback
+description: Share read-only detection results from a real iRacing and SimHub system.
+title: "[Alpha]: "
+labels: [alpha-feedback]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for testing. Never share passwords, account cookies, or remote access. Open and review diagnostics before attaching them.
+  - type: input
+    id: version
+    attributes:
+      label: SimRig Ready version
+      placeholder: 0.2.1
+    validations:
+      required: true
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows version
+      options:
+        - Windows 10
+        - Windows 11
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Racing hardware
+      description: Wheelbase, wheel, pedals, button boxes, and other relevant devices.
+    validations:
+      required: true
+  - type: textarea
+    id: apps
+    attributes:
+      label: Companion applications
+      description: SimHub, Crew Chief, Stream Deck, Trading Paints, or similar applications.
+  - type: textarea
+    id: correct
+    attributes:
+      label: What did SimRig Ready detect correctly?
+    validations:
+      required: true
+  - type: textarea
+    id: incorrect
+    attributes:
+      label: What was missing or incorrect?
+    validations:
+      required: true
+  - type: dropdown
+    id: clarity
+    attributes:
+      label: Were the results understandable?
+      options:
+        - Yes
+        - Mostly
+        - No
+    validations:
+      required: true
+  - type: textarea
+    id: comments
+    attributes:
+      label: Anything else?
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Safety confirmation
+      options:
+        - label: I used the read-only alpha and did not attempt to restore live simulator files.
+          required: true
+        - label: I reviewed this report and any attached diagnostic for personal information.
+          required: true

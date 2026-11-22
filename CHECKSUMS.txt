@@ -1,0 +1,2 @@
+cee746ba2f7455691187f7d2e4195671bcdacc01b3ad97e7ac5b778e9542cada  SimRig Ready-0.2.1-x64-Portable.exe
+78f14e31f2d2cbcdda9e213aa0f24c5aacf63a59684b097f591e27ecc6b09635  SimRig Ready-0.2.1-x64-Installer.exe

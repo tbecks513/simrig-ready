@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+*.log
+.electron-cache/
+.builder-cache/
+simrig-ready-diagnostic-*.json
+.DS_Store
+Thumbs.db
